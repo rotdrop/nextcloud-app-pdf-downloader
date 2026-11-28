@@ -29,7 +29,10 @@ $appDir = realpath(__DIR__) . '/..';
 define('ROT_DROP_DEV_SCRIPTS_APP_DIR', $appDir);
 
 try {
-  $autoloader = require_once($appDir . '/vendor-bin/php-to-typescript/vendor/autoload.php');
+  // TS_TYPES_AUTOLOAD is exported by the shared build system Makefile
+  $autoloader = require_once(
+    getenv('TS_TYPES_AUTOLOAD') ?: $appDir . '/build/vendor-bin/php-to-typescript/vendor/autoload.php'
+  );
   require_once($appDir . '/vendor/autoload.php');
   require_once($appDir . '/vendor-scoped/autoload.php');
 } catch (\Throwable $t) {
