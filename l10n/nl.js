@@ -6,6 +6,7 @@ OC.L10N.register(
     "bytes" : "bytes",
     "not found" : "niet gevonden",
     "renamed file" : "bestand hernoemd",
+    "open" : "open",
     "submit" : "versturen",
     "Choose a folder" : "Een map kiezen",
     "Choose {file}" : "Kies {file}",
