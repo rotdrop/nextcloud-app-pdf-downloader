@@ -5,21 +5,24 @@
 # shim around tc-lib-pdf) and ship them with the appstore archive. Included by the Makefile after the shared app.mk.
 
 FONTS_LIB_DIR ?= tecnickcom/tc-lib-pdf-font
-FONTS_SRC_DIR ?= $(SCOPED_VENDOR_DIR)/$(FONTS_LIB_DIR)/target/fonts
+# The font tools must run on the unscoped copy, the scoped classes are not
+# known to the tool's own autoloader.
+UNSCOPED_FONTS_LIB_DIR ?= $(BUILDDIR)/vendor-scoped/$(FONTS_LIB_DIR)
+FONTS_SRC_DIR ?= $(UNSCOPED_FONTS_LIB_DIR)/target/fonts
 FONTS_DST_DIR ?= vendor/$(FONTS_LIB_DIR)/target/fonts
 
 dev-setup: build-fonts $(FONTS_LIST_FILE)
 
 # TCPDF 7 ships no pre-built fonts, generate the font definitions of
-# tc-lib-pdf-font (including DejaVu) and install them next to the
-# scoped vendor code.
+# tc-lib-pdf-font (including DejaVu) in the unscoped build copy and install
+# them next to the scoped vendor code.
 #@private
 build-fonts: stamp.tcpdf-fonts
 .PHONY: build-fonts
 
 #@private
 stamp.tcpdf-fonts: $(SCOPED_VENDOR_DIR)/autoload.php composer.lock $(MAKEFILE_DEP)
-	$(MAKE) -C $(SCOPED_VENDOR_DIR)/$(FONTS_LIB_DIR) deps fonts
+	$(MAKE) -C $(UNSCOPED_FONTS_LIB_DIR) deps fonts
 	mkdir -p $(FONTS_DST_DIR)
 	$(RSYNC) -a --delete $(FONTS_SRC_DIR)/ $(FONTS_DST_DIR)/
 	date > $@
