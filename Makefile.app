@@ -53,9 +53,3 @@ appstore-copy-fonts:
 	mkdir -p $(APPSTORE_SIGN_DIR)/$(APP_NAME)/config
 	$(RSYNC) -a -L $(APPSTORE_BLACKLISTED:%=--exclude '%') $(SCOPED_VENDOR_DIR)/rotdrop/nextcloud-app-toolkit/config/ $(FONTS_LIST_FILE) $(APPSTORE_SIGN_DIR)/$(APP_NAME)/config/
 .PHONY: appstore-copy-fonts
-
-# Run the PDF-generation unit tests; needs the scoped build and the
-# generated fonts (make dev-setup) as well as phpunit.
-.PHONY: phpunit
-phpunit:
-	phpunit --configuration phpunit.xml
