@@ -25,4 +25,4 @@ jobs:
       contents: write
     with:
       php-version: '8.5'
-      apt-packages: wget
+      apt-packages: poppler-utils

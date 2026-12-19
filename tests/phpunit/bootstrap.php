@@ -24,7 +24,8 @@ namespace OCA\PdfDownloader\Tests;
 
 date_default_timezone_set('UTC');
 
-$appRoot = dirname(__DIR__, 2);
+// the app code under test may live elsewhere, e.g. in an unpacked release archive
+$appRoot = getenv('PDFDOWNLOADER_TEST_APP_ROOT') ?: dirname(__DIR__, 2);
 $nextcloudBootstrap = $appRoot . '/../../tests/bootstrap.php';
 
 if (is_file($nextcloudBootstrap)) {
