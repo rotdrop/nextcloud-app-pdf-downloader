@@ -18,7 +18,7 @@
     "phpclasses/php-iso-file": "^0.5.1",
     "rotdrop/nextcloud-app-toolkit": "dev-main",
     "symfony/finder": "^6.0",
-    "tecnickcom/tcpdf": "^6.3",
+    "tecnickcom/tcpdf": "^7.0",
     "wapmorgan/cab-archive": "^0.0.7",
     "wapmorgan/unified-archive": "dev-master"
   },

@@ -29,7 +29,7 @@ use Symfony\Component\Process\Exception as ProcessExceptions;
 
 use OCA\PdfDownloader\Scoped\Symfony\Component\Finder\Finder as FileNodeFinder;
 use OCA\PdfDownloader\Scoped\TCPDF;
-use OCA\PdfDownloader\Scoped\TCPDF_FONTS;
+use OCA\PdfDownloader\Scoped\Com\Tecnick\Pdf\Font\FontPaths;
 
 /**
  * Abstraction for currently used PDF generator PHP class.
@@ -94,20 +94,25 @@ class PdfGenerator extends TCPDF
    *
    * @todo This should be done offline
    *
-   * @SuppressWarnings(PHPMD.UndefinedVariable)
-   * @SuppressWarnings(PHPMD.UnusedLocalVariable)
    */
   public function getFonts():array
   {
     if (empty($this->distributedFonts)) {
-      $fontPath = \TCPDF_FONTS::_getfontpath();
+      $fontPaths = FontPaths::getPackagePaths();
+      $configPath = FontPaths::getConfigPath();
+      if (!empty($configPath) && is_dir($configPath)) {
+        array_unshift($fontPaths, $configPath);
+      }
       $finder = new FileNodeFinder;
       /** @var \SplFileInfo $finderFile */
-      foreach ($finder->in($fontPath)->files()->name('*.php') as $finderFile) {
-        include($finderFile->getRealPath());
-        $family = $finderFile->getBasename('.php');
+      foreach ($finder->in($fontPaths)->files()->name('*.json') as $finderFile) {
+        $fontData = json_decode(file_get_contents($finderFile->getRealPath()), true);
+        if (empty($fontData['desc']['Flags']) || empty($fontData['name'])) {
+          continue;
+        }
+        $family = $finderFile->getBasename('.json');
         // uppercase font-style s.t. it is understood again bei TCPDF
-        $flags = $desc['Flags'];
+        $flags = $fontData['desc']['Flags'];
         $style = '';
         if (substr($family, -1) == 'i' && ($flags & self::FONT_FLAG_ITALIC)) {
           $style = 'I';
@@ -121,10 +126,10 @@ class PdfGenerator extends TCPDF
 
         $this->distributedFonts[] = [
           'family' => $family,
-          'type' => $type,
-          'fontName' => $name,
+          'type' => $fontData['type'],
+          'fontName' => $fontData['name'],
           'flags' => $flags,
-          'fontHash' => md5(file_get_contents($finderFile->getRealPath())),
+          'fontHash' => md5_file($finderFile->getRealPath()),
         ];
       }
       usort($this->distributedFonts, fn($fontA, $fontB) => strcmp($fontA['fontName'], $fontB['fontName']));
