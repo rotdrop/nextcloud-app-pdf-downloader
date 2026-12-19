@@ -9,7 +9,7 @@ FONTS_LIB_DIR ?= tecnickcom/tc-lib-pdf-font
 # known to the tool's own autoloader.
 UNSCOPED_FONTS_LIB_DIR ?= $(BUILDDIR)/vendor-scoped/$(FONTS_LIB_DIR)
 FONTS_SRC_DIR ?= $(UNSCOPED_FONTS_LIB_DIR)/target/fonts
-FONTS_DST_DIR ?= vendor/$(FONTS_LIB_DIR)/target/fonts
+FONTS_DST_DIR ?= $(SCOPED_VENDOR_DIR)/$(FONTS_LIB_DIR)/target/fonts
 
 dev-setup: build-fonts $(FONTS_LIST_FILE)
 
