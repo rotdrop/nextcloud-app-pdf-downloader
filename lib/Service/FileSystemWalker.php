@@ -275,7 +275,7 @@ class FileSystemWalker
    */
   private function generateErrorPage(?string $fileData, string $path, Throwable $throwable):string
   {
-    $pdf = new PdfGenerator(orientation: 'P', unit: 'mm', format: self::ERROR_PAGES_PAPER);
+    $pdf = new PdfGenerator('P', 'mm', self::ERROR_PAGES_PAPER);
     $pdf->setFont($this->getErrorPagesFont());
     $pdf->setFontSize($this->getErrorPagesFontSize());
 

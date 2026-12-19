@@ -550,12 +550,12 @@ class PdfCombiner
 
       $cellWidth = $stringWidth + 2.0 * $padding;
       $pdf->SetAlpha(1, 'Normal', 0.2);
-      $pdf->Rect($pageWidth - $cellWidth, 0, $cellWidth, 1.5 * $fontSize, style: 'F', fill_color: $this->overlayBackgroundColor);
+      $pdf->Rect($pageWidth - $cellWidth, 0, $cellWidth, 1.5 * $fontSize, 'F', [], $this->overlayBackgroundColor);
 
       $pdf->setXY($pageWidth - $cellWidth, 0.25 * $fontSize);
       $pdf->SetAlpha(1, 'Normal', 1.0);
       $pdf->setColorArray('text', $this->overlayTextColor);
-      $pdf->Cell($cellWidth, 1.5 * $fontSize, $text, calign: 'A', valign: 'T', align: 'R', fill: false);
+      $pdf->Cell($cellWidth, 1.5 * $fontSize, $text, 0, 0, 'R', false, '', 0, false, 'A', 'T');
       $pdf->endPage();
     }
     return $pdf->Output($path, 'S');

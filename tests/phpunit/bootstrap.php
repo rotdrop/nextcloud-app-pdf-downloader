@@ -24,14 +24,44 @@ namespace OCA\PdfDownloader\Tests;
 
 date_default_timezone_set('UTC');
 
-putenv('TEST_DONT_LOAD_APPS=1');
-$oldReporting = error_reporting(0);
-require_once __DIR__ . '/../../../../tests/bootstrap.php';
-error_reporting($oldReporting);
+$appRoot = dirname(__DIR__, 2);
+$nextcloudBootstrap = $appRoot . '/../../tests/bootstrap.php';
 
-require_once __DIR__ . "/../../vendor/autoload.php";
+if (is_file($nextcloudBootstrap)) {
+  // running inside a Nextcloud server tree
+  putenv('TEST_DONT_LOAD_APPS=1');
+  $oldReporting = error_reporting(0);
+  require_once $nextcloudBootstrap;
+  error_reporting($oldReporting);
+}
 
-$infoXml = new \SimpleXMLElement(file_get_contents(__DIR__ . '/../../appinfo/info.xml'));
-$app = (string)$infoXml->id;
+if (is_file($appRoot . '/vendor/autoload.php')) {
+  require_once $appRoot . '/vendor/autoload.php';
+}
+// the php-scoper output, only present after "make build" or "make dev-setup"
+if (is_file($appRoot . '/vendor-scoped/autoload.php')) {
+  require_once $appRoot . '/vendor-scoped/autoload.php';
+}
 
-// \OC_App::registerAutoloading($app, __DIR__ . '/../..');
+spl_autoload_register(function (string $class) use ($appRoot) {
+  $prefix = 'OCA\\PdfDownloader\\';
+  if (str_starts_with($class, $prefix) && !str_starts_with($class, $prefix . 'Scoped\\')) {
+    $file = $appRoot . '/lib/' . str_replace('\\', '/', substr($class, strlen($prefix))) . '.php';
+    if (is_file($file)) {
+      require_once $file;
+    }
+  }
+});
+
+// minimal stand-in for the server interface when running without a Nextcloud tree
+if (!interface_exists(\OCP\Files\IMimeTypeDetector::class)) {
+  eval('namespace OCP\\Files; interface IMimeTypeDetector { public function detectPath($path); public function detectString($data); }');
+}
+if (!interface_exists(\OCP\IL10N::class)) {
+  eval('namespace OCP; interface IL10N { public function t($text, $parameters = []); }');
+}
+if (!class_exists(\OCP\AppFramework\Controller::class)) {
+  eval('namespace OCP\\AppFramework; abstract class Controller {}');
+}
+
+require_once __DIR__ . '/Unit/Service/PdfGenerationTestCase.php';

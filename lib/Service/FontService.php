@@ -341,7 +341,8 @@ class FontService
     $blue = hexdec(substr($color, 4, 2));
     $pdf->setColor('text', $red, $green, $blue);
     // $this->logInfo('SET COLOR ' . $red . ' ' . $green . ' ' . $blue);
-    $pdf->Cell($pageWidth, $pageHeight, $sampleText, calign: 'A', valign: 'T', align: 'R', fill: false);
+    // positional arguments: the parameter names differ between TCPDF 6 and 7
+    $pdf->Cell($pageWidth, $pageHeight, $sampleText, 0, 0, 'R', false, '', 0, false, 'A', 'T');
     $pdf->endPage();
 
     $pdfData = $pdf->Output(str_replace(' ', '_', $sampleText) . '.pdf', 'S');

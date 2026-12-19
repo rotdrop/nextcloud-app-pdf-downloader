@@ -76,15 +76,8 @@ class PdfGenerator extends TCPDF
     $diskcache = false,
     $pdfa = false,
   ) {
-    parent::__construct(
-      orientation: $orientation,
-      unit: $unit,
-      format: $format,
-      unicode: $unicode,
-      encoding: $encoding,
-      diskcache: $diskcache,
-      pdfa: $pdfa,
-    );
+    // positional arguments: the parameter names differ between TCPDF 6 and 7
+    parent::__construct($orientation, $unit, $format, $unicode, $encoding, $diskcache, $pdfa);
   }
 
   /**
@@ -103,6 +96,7 @@ class PdfGenerator extends TCPDF
       if (!empty($configPath) && is_dir($configPath)) {
         array_unshift($fontPaths, $configPath);
       }
+      $fontPaths = array_unique(array_filter(array_map('realpath', $fontPaths)));
       $finder = new FileNodeFinder;
       /** @var \SplFileInfo $finderFile */
       foreach ($finder->in($fontPaths)->files()->name('*.json') as $finderFile) {
