@@ -98,6 +98,7 @@ class PdfGenerator extends TCPDF
       }
       $fontPaths = array_unique(array_filter(array_map('realpath', $fontPaths)));
       $finder = new FileNodeFinder;
+      $seenFonts = [];
       /** @var \SplFileInfo $finderFile */
       foreach ($finder->in($fontPaths)->files()->name('*.json') as $finderFile) {
         $fontData = json_decode(file_get_contents($finderFile->getRealPath()), true);
@@ -117,6 +118,13 @@ class PdfGenerator extends TCPDF
           $family = substr($family, 0, -1);
         }
         $family .= $style;
+
+        // overlapping font roots yield the same font more than once, the first (configured) one wins
+        $key = $family . '/' . $fontData['name'];
+        if (isset($seenFonts[$key])) {
+          continue;
+        }
+        $seenFonts[$key] = true;
 
         $this->distributedFonts[] = [
           'family' => $family,

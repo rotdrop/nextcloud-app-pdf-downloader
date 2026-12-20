@@ -25,16 +25,18 @@ class PdfCombinerOverlayTest extends PdfGenerationTestCase
     ];
   }
 
+  private function makeL10nStub():\OCP\IL10N
+  {
+    $l = $this->createStub(\OCP\IL10N::class);
+    $l->method('t')->willReturnArgument(0);
+    return $l;
+  }
+
   private function makeCombiner():object
   {
     $combiner = $this->newWithoutConstructor(PdfCombiner::class);
     $this->setProperty($combiner, 'overlayTemplate', '{DIR_PAGE_NUMBER}/{DIR_TOTAL_PAGES}');
-    $this->setProperty($combiner, 'l', new class implements \OCP\IL10N {
-      public function t($text, $parameters = [])
-      {
-        return $text;
-      }
-    });
+    $this->setProperty($combiner, 'l', $this->makeL10nStub());
     return $combiner;
   }
 

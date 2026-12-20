@@ -22,7 +22,7 @@ abstract class PdfGenerationTestCase extends TestCase
   protected function setUp():void
   {
     parent::setUp();
-    if (!class_exists(PdfGenerator::class) || !class_exists(\OCA\PdfDownloader\Scoped\TCPDF::class)) {
+    if (!class_exists(\OCA\PdfDownloader\Scoped\TCPDF::class) || !class_exists(PdfGenerator::class)) {
       $this->markTestSkipped('The scoped build is missing, run "make build" or "make dev-setup" first.');
     }
     if (empty((new PdfGenerator)->getFonts())) {

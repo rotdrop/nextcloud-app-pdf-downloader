@@ -16,16 +16,9 @@ class FileSystemWalkerErrorPageTest extends PdfGenerationTestCase
   private function makeWalker():object
   {
     $walker = $this->newWithoutConstructor(FileSystemWalker::class);
-    $detector = new class implements \OCP\Files\IMimeTypeDetector {
-      public function detectPath($path)
-      {
-        return 'text/markdown';
-      }
-      public function detectString($data)
-      {
-        return 'text/plain';
-      }
-    };
+    $detector = $this->createStub(\OCP\Files\IMimeTypeDetector::class);
+    $detector->method('detectPath')->willReturn('text/markdown');
+    $detector->method('detectString')->willReturn('text/plain');
     $this->setProperty($walker, 'mimeTypeDetector', $detector);
     return $walker;
   }
