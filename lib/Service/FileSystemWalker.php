@@ -275,16 +275,19 @@ class FileSystemWalker
    */
   private function generateErrorPage(?string $fileData, string $path, Throwable $throwable):string
   {
-    $pdf = new PdfGenerator(orientation: 'P', unit: 'mm', format: self::ERROR_PAGES_PAPER);
+    $pdf = new PdfGenerator('P', 'mm', self::ERROR_PAGES_PAPER);
     $pdf->setFont($this->getErrorPagesFont());
     $pdf->setFontSize($this->getErrorPagesFontSize());
 
     $mimeType = $this->detectMimeType($path, $fileData);
 
-    $message = $throwable->getMessage();
-    $trace = $throwable->getTraceAsString();
+    // path, message and trace may contain user-controlled markup, never let it reach the HTML renderer unescaped
+    $htmlPath = htmlspecialchars($path, ENT_QUOTES | ENT_SUBSTITUTE);
+    $mimeType = htmlspecialchars((string)$mimeType, ENT_QUOTES | ENT_SUBSTITUTE);
+    $message = htmlspecialchars($throwable->getMessage(), ENT_QUOTES | ENT_SUBSTITUTE);
+    $trace = htmlspecialchars($throwable->getTraceAsString(), ENT_QUOTES | ENT_SUBSTITUTE);
     $html =<<<__EOF__
-<h1>Error converting $path to PDF</h1>
+<h1>Error converting $htmlPath to PDF</h1>
 <h2>Mime-Type</h2>
 <span>$mimeType</span>
 <h2>Error Message</h2>

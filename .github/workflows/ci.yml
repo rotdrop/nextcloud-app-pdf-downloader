@@ -27,5 +27,6 @@ jobs:
       php-version: '8.5'
       php-versions: '["8.4", "8.5"]'
       php-lint-dirs: lib appinfo templates composer
-      # the font pipeline downloads the DejaVu fonts
-      apt-packages: wget
+      # the verify script renders PDFs from the built archive and inspects them
+      apt-packages: poppler-utils
+      verify-script: tests/verify-archive.sh
