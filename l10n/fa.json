@@ -21,6 +21,7 @@
     "Unable to open archive file %s (%s)" : "امکان باز کردن فایل بایگانی %s (%s) وجود ندارد",
     "Unable to register types with DBAL." : "امکان ثبت انواع با DBAL وجود ندارد.",
     "Unable to sanitize filename \"%s\"." : "امکان پالایش نام فایل \"%s\" وجود ندارد.",
+    "Unable to serve request to \"%1$s\": %2$s" : "امکان پاسخ به درخواست \"%1$s\" وجود ندارد: %2$s",
     "Uncompressed size of archive \"%1$s\" is too large: %2$s > %3$s" : "حجم فشرده‌نشده بایگانی \"%1$s\" بیش از حد بزرگ است: %2$s > %3$s",
     "Universal converter \"%1$s\" has failed trying to convert MIME type \"%2$s\"" : "مبدل عمومی \"%1$s\" در تلاش برای تبدیل نوع MIME \"%2$s\" ناموفق بود",
     "bytes" : "بایت",
