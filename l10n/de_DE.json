@@ -150,7 +150,7 @@
     "Page label colors" : "Farben der Seitennummerierung",
     "Text" : "Text",
     "Background" : "Hintergrund",
-    "Page label width fraction" : "Bruchteil der Breite des Seitennummerierung",
+    "Page label width fraction" : "Anteilige Breite der Seitenbeschriftung",
     "Page label width as decimal fraction of the page width. Leave empty to use a fixed font size." : "Seitennummerierungsbreite als dezimaler Bruchteil der Seitenbreite. Leer lassen, um eine feste Schriftgröße zu verwenden.",
     "e.g. 0.4" : "z. B. 0.4",
     "Select a Font" : "Schriftart auswählen",
