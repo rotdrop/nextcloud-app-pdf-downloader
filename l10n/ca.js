@@ -155,7 +155,7 @@ OC.L10N.register(
     "Page label width fraction" : "Fracció d'amplada de l'etiqueta de pàgina",
     "Page label width as decimal fraction of the page width. Leave empty to use a fixed font size." : "Amplada de l'etiqueta de pàgina com a fracció decimal de l'amplada de la pàgina. Deixeu-ho buit per utilitzar una mida de lletra fixa.",
     "e.g. 0.4" : "p. ex., 0.4",
-    "Select a Font" : "Selecciona un tipus de lletra",
+    "Select a Font" : "Selecciona una lletra",
     "Font for generated PDF page annotations" : "Tipus de lletra per a les anotacions de pàgina dels PDF generats",
     "The font to use for the page labels: {font}" : "Tipus de lletra que s'utilitzarà per a les etiquetes de pàgina: {font}",
     "Generate a Placeholder-Page for Failed Conversions" : "Genera una pàgina substitutiva per a les conversions fallides",
